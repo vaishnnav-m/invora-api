@@ -1,4 +1,3 @@
-import { Sequelize } from "sequelize";
-import { config } from "./index.js";
+import { PrismaClient } from "@prisma/client";
 
-export const sequelize = new Sequelize(config.db.uri)
+export const prisma = new PrismaClient()
