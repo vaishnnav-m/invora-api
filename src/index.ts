@@ -1,14 +1,28 @@
+import "reflect-metadata"
 import express from "express"
-import { sequelize } from "./config/database";
+import { prisma } from "./config/database";
+import { config } from "./config";
+import { DependencyInjection } from "./di";
 
 const app = express();
-const port = 5000
+const PORT = config.server.port
 
-sequelize.authenticate().then(() => {
-   console.log("Db connected successfully")
-   app.listen(port, () => {
-      console.log(`Server started at port ${port}`)
-   })
-}).catch((err: unknown) => {
-   console.log("Db connection error", err)
-})
+DependencyInjection.registerAll()
+
+app.use("/auth")
+
+async function startServer() {
+   try {
+      await prisma.$connect();
+
+      app.listen(PORT, () => {
+         console.log(`Server started at the port ${PORT}`)
+      })
+
+   } catch (error) {
+      console.error("DB connection failed:", error);
+      process.exit(1);
+   }
+}
+
+startServer()
