@@ -1,3 +1,11 @@
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
+import { config } from ".";
 
-export const prisma = new PrismaClient()
+const adapter = new PrismaPg({
+   connectionString: config.db.url,
+});
+
+export const prisma = new PrismaClient({
+   adapter,
+});

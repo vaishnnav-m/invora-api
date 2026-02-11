@@ -4,8 +4,8 @@ import cors from "cors"
 import { prisma } from "./config/database";
 import { config } from "./config";
 import { DependencyInjection } from "./di";
-
-import itemRoutes from "./routes/item.routes";
+import { createItemRouter } from "./routes/item.routes";
+import { handleError } from "./middlewares/error.middleware";
 
 const app = express();
 const PORT = config.server.port
@@ -21,12 +21,14 @@ const corsOptions = {
 
 app.use(cors(corsOptions))
 app.use(express.json());
-app.use("/items", itemRoutes);
+
+app.use("/api/v1/items", createItemRouter());
+app.use(handleError);
 
 async function startServer() {
    try {
       await prisma.$connect();
-
+      console.log("Db Connected")
       app.listen(PORT, () => {
          console.log(`Server started at the port ${PORT}`)
       })

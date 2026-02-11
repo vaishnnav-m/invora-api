@@ -3,5 +3,6 @@ export interface CreateItemDto {
    description?: string;
    quantity: number;
    price: number;
+   category: string;
    userId: string;
 }

@@ -1,11 +1,11 @@
-import * as express from "express";
+import "express-serve-static-core";
 
-declare global {
-    namespace Express {
-        interface Request {
-            auth?: {
-                userId?: string;
-            }
-        }
-    }
+export {};
+
+declare module "express-serve-static-core" {
+  interface Request {
+    auth?: {
+      userId?: string;
+    };
+  }
 }
