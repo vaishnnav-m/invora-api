@@ -6,10 +6,15 @@ datasource db {
   provider = "postgresql"
 }
 
-model User {
-  id           String   @id @default(uuid())
-  clerkUserId  String   @unique
-  email        String
-  name         String?
-  createdAt    DateTime @default(now())
+
+
+model Item {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  quantity    Int
+  price       Float
+  userId      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }

@@ -1,3 +1,5 @@
 import { ClerkExpressRequireAuth } from "@clerk/clerk-sdk-node";
 
-export const requireAuth = ClerkExpressRequireAuth();
+import { RequestHandler } from "express";
+
+export const requireAuth = ClerkExpressRequireAuth() as unknown as RequestHandler;

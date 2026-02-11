@@ -1,11 +1,11 @@
 import { container } from "tsyringe";
-import { IUserRepository } from "../types/repository-interfaces/IUserRepository";
-import { UserRepository } from "../repositories/user.repository";
+import { IItemRepository } from "../types/repository-interfaces/IItemRepository";
+import { ItemRepository } from "../repositories/item.repository";
 
 export class RepositoryRegistry {
    static registerRepositories(): void {
-      container.register<IUserRepository>("IUserRepository", {
-         useClass: UserRepository
+      container.register<IItemRepository>("IItemRepository", {
+         useClass: ItemRepository
       })
    }
 }

@@ -1,11 +1,11 @@
 import { container } from "tsyringe";
-import { IAuthService } from "../types/service-interfaces/IAuthService";
-import { AuthService } from "../services/auth.service";
+import { IItemService } from "../types/service-interfaces/IItemService";
+import { ItemService } from "../services/item.service";
 
 export class ServiceRegistry {
    static registerServices(): void {
-      container.register<IAuthService>("IAuthService", {
-         useClass: AuthService
+      container.register<IItemService>("IItemService", {
+         useClass: ItemService
       })
    }
 }
