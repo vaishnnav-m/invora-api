@@ -2,7 +2,6 @@ import { Router } from "express";
 import { ItemController } from "../controllers/item.controller";
 import { container } from "tsyringe";
 import { requireAuth } from "../config/clerk";
-import { ClerkExpressRequireAuth } from "@clerk/clerk-sdk-node";
 
 export const createItemRouter = () => {
    const router = Router();

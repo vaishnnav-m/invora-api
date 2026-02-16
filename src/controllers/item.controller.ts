@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import { controllerMethod } from "../types/common/ControllerMethod";
 import { IItemController } from "../types/controller-interfaces/IItemController";
 import { inject, injectable } from "tsyringe";
 import { IItemService } from "../types/service-interfaces/IItemService";
@@ -30,10 +29,11 @@ export class ItemController implements IItemController {
 
    async getAll(req: Request, res: Response) {
       if (!req?.auth?.userId) throw new AppError("Unauthorized", 401);
+      const page = req.query.page ? Number(req.query.page) : 1;
 
-      const items = await this._itemService.getItems(req.auth.userId);
+      const { items, pagination } = await this._itemService.getItems(req.auth.userId, page);
 
-      res.status(200).json({ success: true, data: items });
+      res.status(200).json({ success: true, data: items, pagination });
    }
 
    async update(req: Request, res: Response) {

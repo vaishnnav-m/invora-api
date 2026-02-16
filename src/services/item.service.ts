@@ -4,6 +4,7 @@ import { IItemService } from "../types/service-interfaces/IItemService";
 import { IItemRepository } from "../types/repository-interfaces/IItemRepository";
 import { CreateItemDto } from "../types/dtos/item.dto";
 import { AppError } from "../shared/utils/AppError";
+import { IPagination } from "../types/common/IPagination";
 
 @injectable()
 export class ItemService implements IItemService {
@@ -25,8 +26,21 @@ export class ItemService implements IItemService {
       return item;
    }
 
-   async getItems(userId: string): Promise<Item[]> {
-      return await this._itemRepo.findAll(userId);
+   async getItems(userId: string, page: number): Promise<{ items: Item[], pagination: IPagination }> {
+      const limit = 1;
+      const skip = (page - 1) * limit;
+
+      const { items, total } = await this._itemRepo.findAll(userId, limit, skip);
+
+      return {
+         items,
+         pagination: {
+            total,
+            page,
+            limit,
+            totalPages: Math.ceil(total / limit)
+         }
+      };
    }
 
    async updateItem(id: string, userId: string, data: Partial<CreateItemDto>): Promise<Item> {

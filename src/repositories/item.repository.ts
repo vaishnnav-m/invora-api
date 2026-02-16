@@ -14,8 +14,12 @@ export class ItemRepository implements IItemRepository {
       return await prisma.item.findUnique({ where: { id } });
    }
 
-   async findAll(userId: string): Promise<Item[]> {
-      return await prisma.item.findMany({ where: { userId } });
+   async findAll(userId: string, limit: number, skip: number): Promise<{ items: Item[], total: number }> {
+      const [items, total] = await prisma.$transaction([
+         prisma.item.findMany({ where: { userId }, skip, take: limit }),
+         prisma.item.count({ where: { userId } })
+      ]);
+      return { items, total };
    }
 
    async update(id: string, data: Partial<CreateItemDto>): Promise<Item> {
