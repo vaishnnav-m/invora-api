@@ -27,7 +27,7 @@ export class ItemService implements IItemService {
    }
 
    async getItems(userId: string, page: number): Promise<{ items: Item[], pagination: IPagination }> {
-      const limit = 1;
+      const limit = 10;
       const skip = (page - 1) * limit;
 
       const { items, total } = await this._itemRepo.findAll(userId, limit, skip);

@@ -12,8 +12,19 @@ model Item {
   description String?
   quantity    Int
   price       Float
-  category    String
-  userId      String
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  userId      String
+  category    String
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  address   String
+  mobile    String
+  email     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
