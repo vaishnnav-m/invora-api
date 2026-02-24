@@ -17,15 +17,22 @@ export class SalesRepository implements ISalesRepository {
       });
    }
 
-   async findAll(userId: string, limit: number, skip: number): Promise<{ sales: Sale[], total: number }> {
+   async findAll(userId: string, limit: number, skip: number, customerId?: string): Promise<{ sales: Sale[], total: number }> {
+      const where: any = { userId };
+
+      if (customerId) {
+         where.customerId = customerId;
+      }
+
       const [sales, total] = await prisma.$transaction([
          prisma.sale.findMany({
-            where: { userId },
+            where,
             skip,
             take: limit,
-            include: { customer: true, item: true }
+            include: { customer: true, item: true },
+            orderBy: { date: 'desc' }
          }),
-         prisma.sale.count({ where: { userId } })
+         prisma.sale.count({ where })
       ]);
       return { sales, total };
    }

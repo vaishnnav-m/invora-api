@@ -40,11 +40,11 @@ export class SaleService implements ISaleService {
       return this.mapToResponseDto(sale);
    }
 
-   async getSales(userId: string, page: number): Promise<{ sales: SaleResponseDto[], pagination: IPagination }> {
+   async getSales(userId: string, page: number, customerId?: string): Promise<{ sales: SaleResponseDto[], pagination: IPagination }> {
       const limit = 10;
       const skip = (page - 1) * limit;
 
-      const { sales, total } = await this._salesRepository.findAll(userId, limit, skip);
+      const { sales, total } = await this._salesRepository.findAll(userId, limit, skip, customerId);
 
       const pagination: IPagination = {
          total,

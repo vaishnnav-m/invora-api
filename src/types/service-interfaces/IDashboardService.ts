@@ -20,4 +20,5 @@ export interface DashboardStats {
 
 export interface IDashboardService {
    getStats(userId: string): Promise<DashboardStats>;
+   sendReport(userId: string): Promise<void>;
 }

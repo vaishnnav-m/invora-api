@@ -10,5 +10,9 @@ export const config = {
    },
    db: {
       url: process.env.DATABASE_URL || ""
-   }
+   },
+   nodeMailer: {
+    EMAIL_USER: process.env.EMAIL_USER,
+    EMAIL_PASS: process.env.EMAIL_PASS,
+  },
 }

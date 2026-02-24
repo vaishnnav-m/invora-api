@@ -32,8 +32,9 @@ export class SaleController implements ISaleController {
    async getAll(req: Request, res: Response) {
       if (!req?.auth?.userId) throw new AppError("Unauthorized", 401);
       const page = req.query.page ? Number(req.query.page) : 1;
+      const customerId = req.query.customerId as string;
 
-      const { sales, pagination } = await this._saleService.getSales(req.auth.userId, page);
+      const { sales, pagination } = await this._saleService.getSales(req.auth.userId, page, customerId);
 
       res.status(200).json({ success: true, data: sales, pagination });
    }

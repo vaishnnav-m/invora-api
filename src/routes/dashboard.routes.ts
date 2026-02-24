@@ -13,5 +13,11 @@ export const createDashboardRouter = () => {
       controller.getStats.bind(controller)
    );
 
+   router.post(
+      "/send-report",
+      requireAuth,
+      controller.sendReport.bind(controller)
+   );
+
    return router;
 };

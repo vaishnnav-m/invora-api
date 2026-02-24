@@ -20,4 +20,15 @@ export class DashboardController implements IDashboardController {
          data: stats
       });
    }
+
+   async sendReport(req: Request, res: Response) {
+      if (!req?.auth?.userId) throw new AppError("Unauthorized", 401);
+
+      await this._dashboardService.sendReport(req.auth.userId);
+
+      res.status(200).json({
+         success: true,
+         message: "Report sent successfully"
+      });
+   }
 }
