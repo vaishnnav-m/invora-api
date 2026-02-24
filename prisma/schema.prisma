@@ -16,6 +16,7 @@ model Item {
   updatedAt   DateTime @updatedAt
   userId      String
   category    String
+  sales       Sale[]
 }
 
 model Customer {
@@ -27,4 +28,19 @@ model Customer {
   email     String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  sales     Sale[]
+}
+
+model Sale {
+  id         String   @id @default(uuid())
+  date       DateTime @default(now())
+  quantity   Int
+  total      Float
+  payment    String
+  userId     String
+  customerId String
+  itemId     String
+
+  customer Customer @relation(fields: [customerId], references: [id])
+  item     Item     @relation(fields: [itemId], references: [id])
 }

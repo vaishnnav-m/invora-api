@@ -30,8 +30,9 @@ export class ItemController implements IItemController {
    async getAll(req: Request, res: Response) {
       if (!req?.auth?.userId) throw new AppError("Unauthorized", 401);
       const page = req.query.page ? Number(req.query.page) : 1;
+      const search = req.query.search as string;
 
-      const { items, pagination } = await this._itemService.getItems(req.auth.userId, page);
+      const { items, pagination } = await this._itemService.getItems(req.auth.userId, page, search);
 
       res.status(200).json({ success: true, data: items, pagination });
    }

@@ -3,7 +3,7 @@ import { container } from "tsyringe";
 import { requireAuth } from "../config/clerk";
 import { CustomerController } from "../controllers/customer.controller";
 
-export const createItemRouter = () => {
+export const createCostomerRouter = () => {
    const router = Router();
    const controller = container.resolve(CustomerController);
 

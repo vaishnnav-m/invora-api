@@ -31,8 +31,8 @@ export class CustomerController implements ICustomerController {
    async getAll(req: Request, res: Response) {
       if (!req?.auth?.userId) throw new AppError("Unauthorized", 401);
       const page = req.query.page ? Number(req.query.page) : 1;
-
-      const { customers, pagination } = await this._customerService.getCustomers(req.auth.userId, page);
+      const search = req.query.search as string;
+      const { customers, pagination } = await this._customerService.getCustomers(req.auth.userId, page, search);
 
       res.status(200).json({ success: true, data: customers, pagination });
    }

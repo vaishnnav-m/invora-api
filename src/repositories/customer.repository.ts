@@ -14,10 +14,20 @@ export class CustomerRepository implements ICustomerRepository {
       return await prisma.customer.findUnique({ where: { id } });
    }
 
-   async findAll(userId: string, limit: number, skip: number): Promise<{ customers: Customer[], total: number }> {
+   async findAll(userId: string, limit: number, skip: number, search?: string): Promise<{ customers: Customer[], total: number }> {
+      const where: any = { userId };
+
+      if (search) {
+         where.OR = [
+            { name: { contains: search, mode: 'insensitive' } },
+            { email: { contains: search, mode: 'insensitive' } },
+            { mobile: { contains: search, mode: 'insensitive' } },
+         ];
+      }
+
       const [customers, total] = await prisma.$transaction([
-         prisma.customer.findMany({ where: { userId }, skip, take: limit }),
-         prisma.customer.count({ where: { userId } })
+         prisma.customer.findMany({ where, skip, take: limit, orderBy: { createdAt: 'desc' } }),
+         prisma.customer.count({ where })
       ]);
       return { customers, total };
    }

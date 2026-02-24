@@ -1,0 +1,72 @@
+import { inject, injectable } from "tsyringe";
+import { ISaleService } from "../types/service-interfaces/ISaleService";
+import { ISalesRepository } from "../types/repository-interfaces/ISalesRepository";
+import { CreateSalesDto, SaleResponseDto } from "../types/dtos/sales.dto";
+import { AppError } from "../shared/utils/AppError";
+import { IPagination } from "../types/common/IPagination";
+
+@injectable()
+export class SaleService implements ISaleService {
+   constructor(
+      @inject("ISalesRepository") private _salesRepository: ISalesRepository
+   ) { }
+
+   private mapToResponseDto(sale: any): SaleResponseDto {
+      return {
+         id: sale.id,
+         itemId: sale.itemId,
+         itemName: sale.item?.name || 'N/A',
+         quantity: sale.quantity,
+         date: sale.date.toISOString(),
+         customerName: sale.customer?.name || 'N/A',
+         total: sale.total,
+         paymentMethod: sale.payment as any
+      };
+   }
+
+   async createSale(data: CreateSalesDto): Promise<SaleResponseDto> {
+      const sale = await this._salesRepository.create(data);
+      // Since create might not return relations, we fetch the full object
+      return this.getSale(sale.id, sale.userId);
+   }
+
+   async getSale(id: string, userId: string): Promise<SaleResponseDto> {
+      const sale = await this._salesRepository.findById(id);
+
+      if (!sale || sale.userId !== userId) {
+         throw new AppError("Sale not found", 404);
+      }
+
+      return this.mapToResponseDto(sale);
+   }
+
+   async getSales(userId: string, page: number): Promise<{ sales: SaleResponseDto[], pagination: IPagination }> {
+      const limit = 10;
+      const skip = (page - 1) * limit;
+
+      const { sales, total } = await this._salesRepository.findAll(userId, limit, skip);
+
+      const pagination: IPagination = {
+         total,
+         page,
+         limit,
+         totalPages: Math.ceil(total / limit)
+      };
+
+      return {
+         sales: sales.map(sale => this.mapToResponseDto(sale)),
+         pagination
+      };
+   }
+
+   async updateSale(id: string, userId: string, data: Partial<CreateSalesDto>): Promise<SaleResponseDto> {
+      await this.getSale(id, userId);
+      await this._salesRepository.update(id, data);
+      return this.getSale(id, userId);
+   }
+
+   async deleteSale(id: string, userId: string): Promise<void> {
+      await this.getSale(id, userId);
+      await this._salesRepository.delete(id);
+   }
+}

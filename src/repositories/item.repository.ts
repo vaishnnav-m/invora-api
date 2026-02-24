@@ -14,10 +14,20 @@ export class ItemRepository implements IItemRepository {
       return await prisma.item.findUnique({ where: { id } });
    }
 
-   async findAll(userId: string, limit: number, skip: number): Promise<{ items: Item[], total: number }> {
+   async findAll(userId: string, limit: number, skip: number, search?: string): Promise<{ items: Item[], total: number }> {
+      const where: any = { userId };
+
+      if (search) {
+         where.OR = [
+            { name: { contains: search, mode: 'insensitive' } },
+            { description: { contains: search, mode: 'insensitive' } },
+            { category: { contains: search, mode: 'insensitive' } },
+         ];
+      }
+
       const [items, total] = await prisma.$transaction([
-         prisma.item.findMany({ where: { userId }, skip, take: limit }),
-         prisma.item.count({ where: { userId } })
+         prisma.item.findMany({ where, skip, take: limit, orderBy: { createdAt: 'desc' } }),
+         prisma.item.count({ where })
       ]);
       return { items, total };
    }

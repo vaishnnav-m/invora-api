@@ -23,11 +23,11 @@ export class CustomerService implements ICustomerService {
       return Customer;
    }
 
-   async getCustomers(userId: string, page: number): Promise<{ customers: Customer[], pagination: IPagination }> {
+   async getCustomers(userId: string, page: number, search?: string): Promise<{ customers: Customer[], pagination: IPagination }> {
       const limit = 10;
       const skip = (page - 1) * limit;
 
-      const { customers, total } = await this._customerRepo.findAll(userId, limit, skip);
+      const { customers, total } = await this._customerRepo.findAll(userId, limit, skip, search);
 
       return {
          customers,
