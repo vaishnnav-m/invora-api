@@ -6,6 +6,9 @@ import { CustomerService } from "../services/customer.service";
 import { ISaleService } from "../types/service-interfaces/ISaleService";
 import { SaleService } from "../services/sale.service";
 
+import { IDashboardService } from "../types/service-interfaces/IDashboardService";
+import { DashboardService } from "../services/dashboard.service";
+
 export class ServiceRegistry {
    static registerServices(): void {
       container.register<IItemService>("IItemService", {
@@ -16,6 +19,9 @@ export class ServiceRegistry {
       })
       container.register<ISaleService>("ISaleService", {
          useClass: SaleService
+      })
+      container.register<IDashboardService>("IDashboardService", {
+         useClass: DashboardService
       })
    }
 }

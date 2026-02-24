@@ -7,4 +7,8 @@ export interface IItemRepository {
    findAll(userId: string, limit: number, skip: number, search?: string): Promise<{ items: Item[], total: number }>;
    update(id: string, data: Partial<CreateItemDto>): Promise<Item>;
    delete(id: string): Promise<void>;
+
+   // Dashboard methods
+   getTotalStock(userId: string): Promise<number>;
+   getLowStockItems(userId: string, threshold: number, limit: number): Promise<Item[]>;
 }

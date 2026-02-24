@@ -7,4 +7,11 @@ export interface ISalesRepository {
    findAll(userId: string, limit: number, skip: number): Promise<{ sales: Sale[], total: number }>;
    update(id: string, data: Partial<CreateSalesDto>): Promise<Sale>;
    delete(id: string): Promise<void>;
+
+   // Dashboard methods
+   getCount(userId: string): Promise<number>;
+   getSum(userId: string): Promise<{ totalRevenue: number; totalItemsSold: number }>;
+   getRecentSales(userId: string, limit: number): Promise<any[]>;
+   getSalesByDateRange(userId: string, startDate: Date): Promise<any[]>;
+   getUniqueCustomerCount(userId: string): Promise<number>;
 }

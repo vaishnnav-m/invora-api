@@ -39,4 +39,23 @@ export class ItemRepository implements IItemRepository {
    async delete(id: string): Promise<void> {
       await prisma.item.delete({ where: { id } });
    }
+
+   async getTotalStock(userId: string): Promise<number> {
+      const result = await prisma.item.aggregate({
+         where: { userId },
+         _sum: { quantity: true }
+      });
+      return result._sum.quantity || 0;
+   }
+
+   async getLowStockItems(userId: string, threshold: number, limit: number): Promise<Item[]> {
+      return await prisma.item.findMany({
+         where: {
+            userId,
+            quantity: { lt: threshold }
+         },
+         take: limit,
+         orderBy: { quantity: 'asc' }
+      });
+   }
 }

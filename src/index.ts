@@ -8,6 +8,7 @@ import { createItemRouter } from "./routes/item.routes";
 import { handleError } from "./middlewares/error.middleware";
 import { createCostomerRouter } from "./routes/customer.routes";
 import { createSaleRouter } from "./routes/sale.routes";
+import { createDashboardRouter } from "./routes/dashboard.routes";
 
 
 const app = express();
@@ -28,6 +29,7 @@ app.use(express.json());
 app.use("/api/v1/items", createItemRouter());
 app.use("/api/v1/customers", createCostomerRouter());
 app.use("/api/v1/sales", createSaleRouter());
+app.use("/api/v1/dashboard", createDashboardRouter());
 
 app.use(handleError);
 
