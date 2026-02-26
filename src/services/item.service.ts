@@ -58,6 +58,13 @@ export class ItemService implements IItemService {
       if (!item) throw new AppError("Item not found", 404);
       if (item.userId !== userId) throw new AppError("Unauthorized delete", 403);
 
-      await this._itemRepo.delete(id);
+      try {
+         await this._itemRepo.delete(id);
+      } catch (error: any) {
+         if (error.code === 'P2003') {
+            throw new AppError("Item cannot be deleted while sales records exist. Remove related sales first.", 400);
+         }
+         throw error;
+      }
    }
 }

@@ -50,11 +50,19 @@ export class CustomerService implements ICustomerService {
    }
 
    async deleteCustomer(id: string, userId: string): Promise<void> {
-      const Customer = await this._customerRepo.findById(id);
+      const customer = await this._customerRepo.findById(id);
+      console.log(customer);
 
-      if (!Customer) throw new AppError("Customer not found", 404);
-      if (Customer.userId !== userId) throw new AppError("Unauthorized delete", 403);
+      if (!customer) throw new AppError("Customer not found", 404);
+      if (customer.userId !== userId) throw new AppError("Unauthorized delete", 403);
 
-      await this._customerRepo.delete(id);
+      try {
+         await this._customerRepo.delete(id);
+      } catch (error: any) {
+         if (error.code === 'P2003') {
+            throw new AppError("Customer cannot be deleted while sales records exist. Remove related sales first.", 400);
+         }
+         throw error;
+      }
    }
 }
